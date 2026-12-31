@@ -1332,27 +1332,31 @@
     display: none;
   }
 
+  /* Narrow screens: show the whole black hole as a top band, uncropped,
+     and fade its lower edge into the black hero. */
   .hole-root {
-    background-position: right center;
-    background-size: cover;
+    background-position: center top;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+  }
+
+  .hole-video {
+    object-fit: contain;
+    object-position: center top;
   }
 
   .hole-scrim {
     background:
-      radial-gradient(
-        ellipse 78% 30% at 50% 34%,
-        rgba(2, 2, 2, 0.7) 0%,
-        rgba(2, 2, 2, 0.54) 52%,
-        rgba(2, 2, 2, 0) 100%
-      ),
       linear-gradient(
         180deg,
-        rgba(2, 2, 2, 0.5) 0%,
-        rgba(2, 2, 2, 0.34) 22%,
-        rgba(2, 2, 2, 0.72) 46%,
-        rgba(2, 2, 2, 0.96) 63%,
-        var(--bg) 100%
-      );
+        rgba(2, 2, 2, 0.4) 0%,
+        rgba(2, 2, 2, 0.08) 18%,
+        rgba(2, 2, 2, 0.04) 44%,
+        rgba(2, 2, 2, 0.36) 72%,
+        rgba(2, 2, 2, 0.9) 94%,
+        #020202 100%
+      )
+      top / 100% 58vw no-repeat;
   }
 
   .hero__inner {
@@ -1940,4 +1944,104 @@
 /* Keep About lines a little narrower for a calm reading column. */
 .about__copy p {
   max-width: 37rem;
+}
+
+/* ==========================================================================
+   Mobile: large tap targets and touch-friendly carousel controls
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .site-nav__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 0;
+  }
+
+  .site-nav__menu {
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-nav__actions {
+    gap: 0.5rem;
+  }
+
+  .site-nav .nav-cta {
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0.5rem 0.72rem;
+    font-size: 0.7rem;
+  }
+
+  .site-nav__brand {
+    font-size: 1.04rem;
+  }
+
+  .site-nav__panel-nav a {
+    padding: 0.9rem 0;
+  }
+
+  .site-nav__panel-links {
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+
+  .site-nav__panel-links a,
+  .site-nav__panel-icons a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.35rem 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .sec-head__more {
+    min-height: 44px;
+    padding: 0.5rem 0;
+  }
+
+  /* Swipe and the dashes below the card are the slide controls on phones. */
+  .portfolio .sw-arrow {
+    display: none;
+  }
+
+  .portfolio .sw-controls {
+    margin-top: 0.9rem;
+  }
+
+  .portfolio .sw-dots {
+    gap: 0.15rem;
+  }
+
+  .portfolio .sw-dot {
+    width: 34px;
+    height: 44px;
+  }
+
+  .portfolio .sw-dot.is-active {
+    width: 48px;
+  }
+
+  .portfolio .sw-icon-link,
+  .op-icon-link {
+    width: 44px;
+    height: 44px;
+  }
+
+  .site-footer__links {
+    gap: 0 1.2rem;
+  }
+
+  .site-footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .contact__icon {
+    width: 56px;
+    height: 56px;
+  }
 }

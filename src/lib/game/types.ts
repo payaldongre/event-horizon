@@ -23,6 +23,8 @@ export interface SimState {
 
   camYaw: number;
   camDist: number;
+  lookYaw: number;
+  lookPitch: number;
   camHeight: number;
   camPos: THREE.Vector3;
   camTarget: THREE.Vector3;

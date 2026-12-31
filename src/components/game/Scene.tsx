@@ -66,6 +66,8 @@ function createInitialSim(): SimState {
 
     camYaw: START.yaw,
     camDist: CAM_DIST,
+    lookYaw: 0,
+    lookPitch: 0,
     camHeight: CAM_HEIGHT,
     camPos: INIT_CAM_POS.clone(),
     camTarget: INIT_CAM_TARGET.clone(),
@@ -272,7 +274,25 @@ function Simulation({ activeBaseId, nextBaseId, visited, isTouch, hud, onDock }:
     const aspect = root.size.width / Math.max(root.size.height, 1);
     const portrait = aspect < 0.78;
     const panelOpen = activeRef.current !== null;
-    const targetCamYaw = sim.yaw + (panelOpen ? -0.3 : -sim.steer * 0.09 * Math.min(speedRatio, 1));
+
+    // Touch look drag: orbit the camera around the rover while the finger
+    // moves, then ease it back behind the rover on release.
+    const dragX = clamp(controls.lookDX, -90, 90);
+    const dragY = clamp(controls.lookDY, -60, 60);
+    controls.lookDX = 0;
+    controls.lookDY = 0;
+    if (active && !locked && controls.lookTouch) {
+      sim.lookYaw = clamp(sim.lookYaw - dragX * 0.0065, -2.4, 2.4);
+      sim.lookPitch = clamp(sim.lookPitch + dragY * 0.012, -1.8, 3.4);
+    } else if (sim.lookYaw !== 0 || sim.lookPitch !== 0) {
+      sim.lookYaw = damp(sim.lookYaw, 0, 3.4, delta);
+      sim.lookPitch = damp(sim.lookPitch, 0, 3.4, delta);
+      if (Math.abs(sim.lookYaw) < 0.001) sim.lookYaw = 0;
+      if (Math.abs(sim.lookPitch) < 0.001) sim.lookPitch = 0;
+    }
+
+    const targetCamYaw =
+      sim.yaw + sim.lookYaw + (panelOpen ? -0.3 : -sim.steer * 0.09 * Math.min(speedRatio, 1));
     sim.camYaw = dampAngle(sim.camYaw, targetCamYaw, panelOpen ? 1.3 : 2.6, delta);
 
     const targetDist =
@@ -282,7 +302,11 @@ function Simulation({ activeBaseId, nextBaseId, visited, isTouch, hud, onDock }:
       (portrait ? 3.4 : aspect < 1 ? 1.1 : 0) +
       (panelOpen && !portrait ? 1.0 : 0);
     const targetHeight =
-      CAM_HEIGHT + (isTouch ? 0.7 : 0) + (portrait ? 1.1 : 0) + (panelOpen && !portrait ? 0.35 : 0);
+      CAM_HEIGHT +
+      (isTouch ? 0.7 : 0) +
+      (portrait ? 1.1 : 0) +
+      (panelOpen && !portrait ? 0.35 : 0) +
+      sim.lookPitch;
     sim.camDist = damp(sim.camDist, targetDist, 2.4, delta);
     sim.camHeight = damp(sim.camHeight, targetHeight, 2.4, delta);
 

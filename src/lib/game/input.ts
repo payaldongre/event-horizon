@@ -29,12 +29,19 @@ export const controls = {
   joyX: 0, // -1 left … +1 right
   joyY: 0, // -1 forward … +1 reverse
   touchBoost: false,
+  // Camera look drag (touch). Pixel deltas pile up here until the next frame.
+  lookDX: 0,
+  lookDY: 0,
+  lookTouch: false,
 
   reset(): void {
     this.keys.clear();
     this.joyX = 0;
     this.joyY = 0;
     this.touchBoost = false;
+    this.lookDX = 0;
+    this.lookDY = 0;
+    this.lookTouch = false;
   },
 
   setJoystick(x: number, y: number): void {
@@ -44,6 +51,11 @@ export const controls = {
 
   setTouchBoost(active: boolean): void {
     this.touchBoost = active;
+  },
+
+  addLook(dx: number, dy: number): void {
+    this.lookDX += dx;
+    this.lookDY += dy;
   },
 
   isDriveKey(code: string): boolean {

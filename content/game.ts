@@ -70,6 +70,12 @@ export const gameCopy = {
     },
     nextBase: (number: string, name: string) => `${number} · ${name}`,
   },
+  rotate: {
+    title: "Rotate your phone to play",
+    body: "Turn your phone sideways to drive the rover across Mars.",
+    fullscreen: "Go fullscreen",
+    back: "Back to the portfolio",
+  },
   touch: {
     label: "Touch driving controls",
     hint: "Drag to drive",
@@ -78,6 +84,8 @@ export const gameCopy = {
     boostLabel: "Hold to boost",
     boost: "Boost",
     hold: "Hold",
+    look: "Drag to look",
+    lookLabel: "Drag to look around. Drag left or right to turn the view, up or down to tilt it.",
   },
   panel: {
     closeLabel: "Close panel and keep driving",

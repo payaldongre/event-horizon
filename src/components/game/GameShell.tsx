@@ -9,6 +9,7 @@ import type { HudRefs } from "@/lib/game/types";
 import { Hud } from "./Hud";
 import { InfoPanel } from "./InfoPanel";
 import { Intro } from "./Intro";
+import { RotateGate } from "./RotateGate";
 import { TouchControls } from "./TouchControls";
 
 /** The WebGL scene is loaded only on this page, after the shell renders. */
@@ -49,6 +50,7 @@ export default function GameShell() {
   const [activeBaseId, setActiveBaseId] = useState<BaseId | null>(null);
   const [visited, setVisited] = useState<BaseId[]>([]);
   const [isTouch, setIsTouch] = useState(false);
+  const [isPortrait, setIsPortrait] = useState(false);
 
   const speedRef = useRef<HTMLSpanElement>(null);
   const headingRef = useRef<HTMLSpanElement>(null);
@@ -70,14 +72,64 @@ export default function GameShell() {
     const coarse = window.matchMedia("(pointer: coarse)");
     const update = () => {
       setIsTouch(coarse.matches || (navigator.maxTouchPoints > 0 && window.innerWidth < 900));
+      setIsPortrait(window.innerHeight > window.innerWidth);
     };
     update();
     coarse.addEventListener("change", update);
     window.addEventListener("resize", update);
+    window.addEventListener("orientationchange", update);
     return () => {
       coarse.removeEventListener("change", update);
       window.removeEventListener("resize", update);
+      window.removeEventListener("orientationchange", update);
     };
+  }, []);
+
+  // During play the page must not scroll, zoom, or select text. Scrollable
+  // panels and the intro keep their own vertical scroll.
+  useEffect(() => {
+    const onTouchMove = (event: TouchEvent) => {
+      if (event.touches.length > 1) {
+        event.preventDefault();
+        return;
+      }
+      const target = event.target as Element | null;
+      if (target && target.closest(".info-panel__scroll, .intro")) return;
+      event.preventDefault();
+    };
+    const onGesture = (event: Event) => event.preventDefault();
+    const onSelect = (event: Event) => event.preventDefault();
+    document.addEventListener("touchmove", onTouchMove, { passive: false });
+    document.addEventListener("gesturestart", onGesture);
+    document.addEventListener("gesturechange", onGesture);
+    document.addEventListener("selectstart", onSelect);
+    return () => {
+      document.removeEventListener("touchmove", onTouchMove);
+      document.removeEventListener("gesturestart", onGesture);
+      document.removeEventListener("gesturechange", onGesture);
+      document.removeEventListener("selectstart", onSelect);
+    };
+  }, []);
+
+  // Ask for fullscreen and a landscape lock where the browser allows it.
+  // Both calls are best-effort and need a user tap.
+  const enterImmersive = useCallback(() => {
+    const root = document.documentElement;
+    try {
+      if (!document.fullscreenElement && root.requestFullscreen) {
+        void root.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+      }
+    } catch {
+      /* fullscreen is not available */
+    }
+    try {
+      const orientation = window.screen.orientation as (ScreenOrientation & { lock?: (mode: string) => Promise<void> }) | undefined;
+      if (orientation?.lock) {
+        void orientation.lock("landscape").catch(() => {});
+      }
+    } catch {
+      /* orientation lock is not available */
+    }
   }, []);
 
   // The only gate for driving input: started, and no panel open.
@@ -87,8 +139,9 @@ export default function GameShell() {
   }, [started, activeBaseId]);
 
   const handleStart = useCallback(() => {
+    enterImmersive();
     setStarted(true);
-  }, []);
+  }, [enterImmersive]);
 
   const handleDock = useCallback((id: BaseId) => {
     // Stop immediately, even before React commits the panel.
@@ -107,7 +160,9 @@ export default function GameShell() {
 
   return (
     <main
-      className={`game-shell${started ? " is-playing" : ""}${activeBase ? " has-panel" : ""}`}
+      className={`game-shell${started ? " is-playing" : ""}${activeBase ? " has-panel" : ""}${
+        isTouch ? " is-touch" : ""
+      }`}
       id="game"
     >
       <a className="skip-link" href="/">
@@ -142,6 +197,8 @@ export default function GameShell() {
       )}
 
       {started && isTouch && !activeBase && <TouchControls />}
+
+      {isTouch && isPortrait && <RotateGate onRotate={enterImmersive} />}
 
       <noscript>
         <div className="scene-fallback">
