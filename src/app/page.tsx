@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { pageCopy } from "@content/page-copy";
 import { profile } from "@content/profile";
-import { BlackHoleBackground } from "@/components/background/BlackHoleBackground";
 import { MeteorField } from "@/components/background/MeteorField";
 import { About } from "@/components/portfolio/About";
 import { Contact } from "@/components/portfolio/Contact";
@@ -28,7 +27,7 @@ export default function PortfolioPage() {
         {pageCopy.skipLink}
       </a>
 
-      <BlackHoleBackground />
+      <div className="space-stars" aria-hidden="true" />
 
       <MeteorField />
 

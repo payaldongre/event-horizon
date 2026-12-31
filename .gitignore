@@ -21,6 +21,5 @@ next-env.d.ts
 reference/
 screenshots/
 
-# Unused portrait cutouts (the hero draws the approved ASCII text)
-public/me-cutout.png
+# Unused portrait cutout
 public/me-cutout-lifted.png

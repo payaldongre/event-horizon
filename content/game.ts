@@ -19,7 +19,7 @@ export const gameCopy = {
   },
   intro: {
     brandSub: "Field notes / Mars",
-    eyebrow: "Interactive portfolio · Pandharpur · 2026",
+    eyebrow: "Interactive portfolio · 2026",
     title: "Field notes",
     titleEm: "from Mars.",
     start: "Start the engine",
@@ -106,13 +106,11 @@ export const gameCopy = {
       copyAddress: "Copy address",
       copied: "Copied",
       downloadResume: "Download resume",
-      studying: "Studying",
       elsewhere: "Elsewhere",
       plainPrefix: "Prefer a quiet page? ",
       plainLink: "Open the space portfolio",
       plainSuffix: ".",
-      responseLine: (responseTime: string, location: string) =>
-        `${responseTime} Based in ${location}.`,
+      responseLine: (responseTime: string) => responseTime,
       mailSubject: "Hello Payal — hello from your portfolio",
     },
     nextStop: "Next stop",

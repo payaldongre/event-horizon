@@ -54,31 +54,24 @@ export const profile = {
   name: "Payal Dongre",
   fullName: "Payal Rajendra Dongre",
   role: "AI/ML & backend systems",
-  location: "Pandharpur, Maharashtra, India",
   email: "payaldongre153@gmail.com",
-  availability: "B.Tech CSE student · Expected May 2027",
   responseTime: "Email is the best way to reach me.",
   resumeUrl: "/resume.pdf",
+  cutoutUrl: "/me-cutout.png",
   photoUrl: "/me.jpg",
   heroIntro:
-    "Computer Science undergraduate building LLM-powered workflows, backend systems and computer vision solutions. Based in Pandharpur, Maharashtra, India.",
+    "Computer Science undergraduate building LLM-powered workflows, backend systems and computer vision solutions.",
   intro:
     "The portfolio of Payal Dongre, AI/ML and backend builder. Drive a rover across Ares Basin and dock at five bases to explore her work.",
-  shortBio:
-    "I'm a Computer Science undergraduate building LLM-powered workflows, backend systems and computer vision solutions. I turn practical problems into working AI products, from multi-step policy advisors to real-time detection dashboards.",
   aboutParagraphs: [
-    "I am pursuing a B.Tech in Computer Science and Engineering at SKN Sinhgad College of Engineering, Pandharpur. My work sits where AI meets real systems: LangGraph workflows, Bayesian simulations, REST APIs and computer vision pipelines.",
-    "I care about tools that are clear, testable and useful. My projects include MetaSociety, a policy simulation lab for a virtual Pandharpur, and an enhanced smart surveillance system for real-time detection and alerts.",
+    "I build LLM-powered workflows, backend systems and computer vision solutions, turning practical problems into working tools. I enjoy brainstorming and exploring disruptive, unconventional ideas, and my long-term goal is to move into research.",
   ],
-  quote: "Instead of experimenting on real people, we experiment on a virtual society first.",
-  now: "Building MetaSociety and Smart Surveillance, and exploring LLM-powered workflows and policy simulation.",
   facts: [
-    { label: "Based", value: "Pandharpur, IN" },
     { label: "Focus", value: "AI/ML + Backend" },
-    { label: "Degree", value: "B.Tech CSE '27" },
+    { label: "Degree", value: "B.Tech CSE '27, SKN Sinhgad College of Engineering" },
   ],
   education:
-    "B.Tech CSE, SKN Sinhgad College of Engineering (PAH Solapur University) · Expected May 2027 · CGPA 9.38/10",
+    "B.Tech CSE, SKN Sinhgad College of Engineering (PAH Solapur University) · Expected May 2027",
 } as const;
 
 export const bases: BaseInfo[] = [

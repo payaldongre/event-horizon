@@ -78,15 +78,27 @@
    Background: fixed black-hole still image, scrim, meteors
    ========================================================================== */
 
-/* Fixed black-hole background: the original still image and the scrim. */
+/* Hero black-hole background: sits inside the hero and scrolls with it.
+   The still image is the fallback; the video plays over it when present. */
 .hole-root {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   background: #020202 url("/blackhole.png") right top no-repeat;
   background-size: auto 100%;
   pointer-events: none;
+}
+
+.hole-video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right top;
 }
 
 /* Soft scrim: keeps the left text columns dark, lets the hole show on the right. */
@@ -112,6 +124,23 @@
       rgba(2, 2, 2, 0) 88%,
       rgba(2, 2, 2, 0.5) 100%
     );
+}
+
+/* Subtle stars below the hero: space black with a few faint pinpoints. */
+.space-stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: transparent;
+  background-image:
+    radial-gradient(1px 1px at 24px 38px, rgba(237, 230, 224, 0.5), transparent 100%),
+    radial-gradient(1px 1px at 132px 86px, rgba(237, 230, 224, 0.34), transparent 100%),
+    radial-gradient(1px 1px at 210px 168px, rgba(237, 230, 224, 0.42), transparent 100%),
+    radial-gradient(1.5px 1.5px at 46px 122px, rgba(237, 230, 224, 0.3), transparent 100%),
+    radial-gradient(1px 1px at 96px 48px, rgba(237, 230, 224, 0.36), transparent 100%),
+    radial-gradient(1px 1px at 190px 70px, rgba(237, 230, 224, 0.32), transparent 100%);
+  background-size: 240px 240px, 340px 340px, 420px 420px, 300px 300px, 380px 380px, 460px 460px;
 }
 
 /* Soft dark patch behind the hero copy, where the bright core of the image sits. */
@@ -367,6 +396,15 @@
   position: absolute;
   inset: 0;
   z-index: 1;
+}
+
+.ascii-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .ascii-canvas {
@@ -1865,85 +1903,7 @@
   }
 }
 
-/* ---- Soft scrims behind section text (scroll with the content) ---------- */
-.about__copy,
-.exp__body,
-.sec-head {
-  position: relative;
-  isolation: isolate;
-}
-
-.about__copy::before,
-.exp__body::before {
-  content: "";
-  position: absolute;
-  inset: -3.6rem -12rem;
-  z-index: -1;
-  background: radial-gradient(
-    ellipse 50% 50% at 50% 50%,
-    rgba(2, 2, 2, 0.92) 0%,
-    rgba(2, 2, 2, 0.84) 44%,
-    rgba(2, 2, 2, 0.42) 74%,
-    rgba(2, 2, 2, 0) 100%
-  );
-  pointer-events: none;
-}
-
-.sec-head::before {
-  content: "";
-  position: absolute;
-  inset: -2.2rem -4rem;
-  z-index: -1;
-  background: radial-gradient(
-    ellipse 50% 50% at 50% 50%,
-    rgba(2, 2, 2, 0.74) 0%,
-    rgba(2, 2, 2, 0.58) 48%,
-    rgba(2, 2, 2, 0.24) 78%,
-    rgba(2, 2, 2, 0) 100%
-  );
-  pointer-events: none;
-}
-
-@media (max-width: 900px) {
-  .about__copy::before,
-  .exp__body::before,
-  .sec-head::before {
-    display: none;
-  }
-}
-
-.sec-head__more {
-  margin-right: -0.7rem;
-  padding: 0.36rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(2, 2, 2, 0.62);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
-}
-
-/* Dark halo on the letterforms so line ends stay readable over the glow. */
-.about__copy,
-.exp__body {
-  text-shadow:
-    0 0 14px rgba(2, 2, 2, 0.95),
-    0 0 6px rgba(2, 2, 2, 0.85),
-    0 1px 2px rgba(2, 2, 2, 0.8);
-}
-
-@media (max-width: 900px) {
-  .sec-head__more {
-    background: transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  .about__copy,
-  .exp__body {
-    text-shadow: none;
-  }
-}
-
-/* Keep About lines a little narrower so they end before the brightest glow. */
+/* Keep About lines a little narrower for a calm reading column. */
 .about__copy p {
   max-width: 37rem;
 }

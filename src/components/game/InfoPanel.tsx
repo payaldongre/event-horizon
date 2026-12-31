@@ -18,9 +18,10 @@ function OriginBody() {
   return (
     <>
       <div className="panel-copy">
-        <p className="panel-lead">{profile.shortBio}</p>
         {profile.aboutParagraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
+          <p key={paragraph} className="panel-lead">
+            {paragraph}
+          </p>
         ))}
       </div>
 
@@ -32,16 +33,6 @@ function OriginBody() {
           </div>
         ))}
       </dl>
-
-      <div className="panel-now">
-        <span className="signal-dot signal-dot--dark" aria-hidden="true" />
-        <div>
-          <span className="panel-now__label">{panel.origin.currently}</span>
-          <p>{profile.now}</p>
-        </div>
-      </div>
-
-      <blockquote className="panel-quote">“{profile.quote}”</blockquote>
     </>
   );
 }
@@ -308,15 +299,8 @@ export function InfoPanel({ base, nextBase, onClose }: InfoPanelProps) {
                 </div>
               </div>
 
-              <div className="signal-note">
-                <span className="signal-dot signal-dot--dark" aria-hidden="true" />
-                <div>
-                  <strong>{panel.signal.studying}</strong>
-                  <p>{profile.availability}</p>
-                </div>
-              </div>
               <p className="signal-response">
-                {panel.signal.responseLine(profile.responseTime, profile.location)}
+                {panel.signal.responseLine(profile.responseTime)}
               </p>
 
               <ul className="social-list" aria-label={panel.signal.elsewhere}>

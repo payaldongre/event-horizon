@@ -2,7 +2,7 @@
 
 Two views, one codebase:
 
-- `/` — **Portfolio page.** A Gazi-style single-page layout over a fixed Gargantua-style black hole: two-colour ASCII portrait, "hi, payal here." greeting, then `/ about me`, `/ experience`, `/ software` (project carousel and a card grid of more projects) and a `/ contact` section. The black hole stays fixed behind the whole page as a still image, occasional meteors pass behind the content, and the portrait reacts to the cursor and touch.
+- `/` — **Portfolio page.** A Gazi-style single-page layout: a black-hole hero (still image, or a muted looping video when `public/blackhole.mp4` exists), a two-colour ASCII portrait, the "hi, payal here." greeting, then `/ about me`, `/ experience`, `/ software` (project carousel and a card grid of more projects) and a `/ contact` section. The black hole sits only behind the hero and scrolls away with it; below it the page is space black with subtle stars. Occasional meteors pass behind the content, and the portrait reacts to the cursor and touch.
 - `/mars` — **Mars rover game.** Drive a low-poly rover across Ares Basin and dock at five bases (About, Selected work, Capabilities, Experience, Contact). Keyboard: WASD or arrows, Space/Shift to boost, Escape to close a panel. Touch: joystick and hold-to-boost.
 
 The top bar on `/` has the name **Payal Dongre** and the links **About**, **Experience**, **Projects** and **Contact** (each scrolls to its section) on the left, and only the accent **Launch Mars Mission** button (opens the game at `/mars`) on the right. The game has the two-part toggle back to `/`.
@@ -63,13 +63,13 @@ portfolio-mars-rover/
 │  ├─ profile.ts             Name, email, links, bio, skills, experience, stations
 │  ├─ page-copy.ts           Portfolio page wording: headings, nav, about copy, footer
 │  └─ game.ts                Game wording: intro, HUD, panels, labels
-├─ public/                   Files served at the site root: black-hole image, About photo, resume
+├─ public/                   Files served at the site root: black-hole image and video, portrait cutout, About photo, resume
 ├─ src/
 │  ├─ app/                   Routes and layouts only: `/`, `/mars`, shared layout
 │  ├─ components/
 │  │  ├─ portfolio/          One file per section (Hero, About, Experience, Projects, Contact) plus carousel, other-projects grid and covers
-│  │  ├─ background/         Black-hole image background and meteor canvas
-│  │  ├─ ascii/              ASCII portrait text and canvas
+│  │  ├─ background/         Black-hole hero background (video/still) and meteor canvas
+│  │  ├─ ascii/              ASCII portrait canvas
 │  │  ├─ game/               Game UI and 3D parts: shell, scene, rover, terrain, stations, HUD, panel, intro, touch controls
 │  │  └─ shared/             Navigation, view switch, section heading, icons
 │  ├─ lib/
@@ -90,69 +90,43 @@ portfolio-mars-rover/
 
 | What | Where |
 | --- | --- |
-| Name and intro text | `content/profile.ts` — `profile.name`, `fullName`, `heroIntro`, `intro`, `shortBio`, `aboutParagraphs`. Greeting words and section headings: `content/page-copy.ts`. Game intro wording: `content/game.ts`. |
+| Name and intro text | `content/profile.ts` — `profile.name`, `fullName`, `heroIntro`, `intro`, `aboutParagraphs`. Greeting words and section headings: `content/page-copy.ts`. Game intro wording: `content/game.ts`. |
 | Links (email, GitHub, LinkedIn, resume) | `content/profile.ts` — `profile.email`, `profile.resumeUrl`, `socials`. |
 | Projects | `content/projects.ts`: `projects` feeds the carousel and the game's PAYLOAD station; `otherProjects` feeds the card grid below the carousel (see below). |
 | Colours | `src/styles/theme.css` — one `:root` block for the game and one `.portfolio` block for the portfolio. |
 | Fonts | `src/styles/fonts.ts` loads them; `src/styles/theme.css` holds the font stacks. |
-| Photo and ASCII art | About photo: `public/me.jpg` (`profile.photoUrl` in `content/profile.ts`), unchanged. ASCII portrait: the approved text in `src/components/ascii/asciiPortrait.ts`, drawn by `src/components/ascii/PortraitAscii.tsx`; the photo is not reconverted. The two glyph colours are the `--ascii-dim` and `--ascii-bright` tokens in `src/styles/theme.css`. |
+| Photo and ASCII art | About photo: `public/me.jpg` (`profile.photoUrl` in `content/profile.ts`), unchanged. ASCII portrait: `public/me-cutout.png` (`profile.cutoutUrl`) sampled by `src/components/ascii/PortraitAscii.tsx` into about 100 columns. The two glyph colours are the `--ascii-dim` and `--ascii-bright` tokens in `src/styles/theme.css`. |
 | Contact section | `src/components/portfolio/Contact.tsx` (email, GitHub, LinkedIn icon links from `content/profile.ts`); labels in `content/page-copy.ts`. |
 | Resume | Replace `public/resume.pdf` with the new PDF (keep the file name), or change `profile.resumeUrl` in `content/profile.ts`. |
-| Black hole | `public/blackhole.png` is the fixed background, shown as a sharp still image: `src/components/background/BlackHoleBackground.tsx` renders a plain `div.hole-root` with the CSS image and `.hole-scrim` from `src/styles/portfolio.css`. No WebGL, no animation and no cursor interaction. |
+| Black hole | `public/blackhole.mp4` plays in the hero (muted, looping, `playsInline`) with `public/blackhole.png` as poster and CSS fallback. `src/components/background/BlackHoleBackground.tsx` renders `div.hole-root` inside the hero; no WebGL and no cursor interaction. If the video is absent, the still image shows. |
 | Meteors | `src/components/background/MeteorField.tsx` — spawn timing, single/pair/trio mix, speed, size and slant. |
 | Game stations | `content/profile.ts` — `bases` (names, positions, colours, panel titles), `skillGroups`, `exploring`, `experience`, `projects`. 3D station models: `src/components/game/Stations.tsx`. |
 
-## ASCII portrait
+## Adding or editing projects
 
-The hero portrait is the approved ASCII text stored in `src/components/ascii/asciiPortrait.ts` as `ASCII_PORTRAIT` (130 lines, 140 columns). `PortraitAscii.tsx` draws it character for character: accent colour for `= + * #`, dim tone for `. : -`, spaces stay empty, and each cell keeps a 7:11 width:height ratio. To change the text, replace `ASCII_PORTRAIT` with the new content; do not reconvert the photo.
-
-The About section shows the original photo with its background, uncropped: `public/me.jpg` (1198 × 1600), loaded through `profile.photoUrl`.
-
-## How to add a project
-
-Open `content/projects.ts`, add one object to the `projects` array, and save:
-
-```ts
-{
-  slug: "my-new-project",              // unique, URL-safe id; also picks the cover art
-  title: "My New Project",
-  summary: "One or two clear sentences about the problem and what it does.",
-  highlights: [
-    "What you built or measured.",
-    "Another concrete point.",
-  ],
-  stack: ["Python", "FastAPI", "React"],
-  githubUrl: "https://github.com/payaldongre/my-new-project", // "" if there is no public repo
-  hostedUrl: "https://example.com",    // optional; the "Live demo" link shows only when set
-  image: "/projects/my-new-project.jpg", // optional; used only by the game's ProjectArt
-}
-```
-
-That is the only code change needed. Each slide shows one large rounded cover with the title, summary and stack over a dark gradient; the links are icon buttons (GitHub, and an external-link icon only when `hostedUrl` is set) with accessible labels. The new object automatically appears:
-
-1. as a new slide in the portfolio project carousel at `/` (arrows, dots, keyboard and swipe); and
-2. as a new card in the **PAYLOAD** station inside the Mars rover game at `/mars`.
+- Carousel: edit `projects` in `content/projects.ts` with `slug`, `title`, `summary`, `stack`, `highlights`, `githubUrl`, optional `hostedUrl` and `image`.
+- Card grid (`otherProjects`): add an object with `slug`, `title`, `summary`, `githubUrl` and, only if hosted, `hostedUrl`. The four current cards are cin-checker, uptime-pulse, keystroke-interception (described as an educational security demo) and DeepFakeDetection (a hackathon project), with descriptions taken from their READMEs.
 
 Notes:
 
 - `hostedUrl` is optional. The external-link icon appears only when it is set. Projects without a public repo use `githubUrl: ""`; the GitHub icon is then hidden.
 - The carousel picks its cover from `slug` in `src/components/portfolio/ProjectCover.tsx`. The three current slugs have their own art; any other slug gets the generic cover. `image` is not used by the carousel; the game uses it in `ProjectArt.tsx`.
-- Keep `slug` unique. For the card grid, add an object to `otherProjects` with `slug`, `title`, `summary`, `githubUrl` and, only if hosted, `hostedUrl`. The four current cards are cin-checker, uptime-pulse, keystroke-interception (described as an educational security demo) and DeepFakeDetection (a hackathon project), with descriptions taken from their READMEs.
+- Keep `slug` unique.
 - After adding a project, run `npm run lint`, `npm run typecheck` and `npm run build`.
 
 ## Portfolio behaviour
 
 - **Nav (desktop):** the left side holds **Payal Dongre** and the links **About**, **Experience**, **Projects** and **Contact**, each an anchor to its section. The right side holds only the accent **Launch Mars Mission** button with a small rocket, a slow soft glow and a slight lift on hover. On screens up to 960px the text links move into the menu; the button stays. The link of the section in view is highlighted with the accent colour and a thin underline; it updates while scrolling and at once on a link click, and nothing is highlighted on the hero. The bar is fully transparent on the hero (no fill, border or edge). After scrolling it adds only a light blur behind the links with a soft faded bottom edge.
 - **Hero:** ASCII portrait left, greeting with bold accent name and blinking cursor, intro, outlined "Say hi!" and "Resume" buttons. "Say hi!" opens email; "Resume" opens `public/resume.pdf` in a new tab for viewing (no download). On screens up to 900px the portrait stacks above the text.
-- **Black hole:** `public/blackhole.png` is the fixed background (`position: fixed`), shown as a sharp still image with the scrims for readability. It has no animation, no light flow, no warping and no cursor interaction. On desktop the image fills the window height from the very top and is anchored right, so the background starts at the top edge and runs behind the navbar while the whole shadow stays in view; it keeps its own aspect ratio (no zoom, no stretch). Screens up to 900px keep the cover layout.
-- **Readability:** a soft fixed scrim keeps the left text columns dark and lets the hole show on the right; a soft radial scrim sits behind the hero copy, and the section headings and the About and Experience text each have a soft dark radial scrim that scrolls with the content. On mobile the scrim darkens the upper hero and fades to the page colour, and a soft halo sits behind the portrait.
-- **ASCII portrait:** the approved text from `src/components/ascii/asciiPortrait.ts` (130 lines, 140 columns), drawn character for character. Every glyph sits in its own grid cell; the photo is not reconverted. Two colours only: the accent `--ascii-bright` for `= + * #`, the dim tone `--ascii-dim` for `. : -`; spaces stay empty. The cell keeps a 7:11 width:height ratio, and the whole grid is fitted inside the portrait box at that ratio, so the shape is never stretched. Glyphs near the pointer or touch scatter a few pixels and ease back; reduced motion turns that off.
+- **Black hole:** only behind the hero. `public/blackhole.mp4` plays there muted, looping and inline when the file exists, with `public/blackhole.png` as poster and CSS fallback; without the file the still image shows. The background is anchored right and runs behind the navbar; it keeps its own aspect ratio. It scrolls away with the hero, has no WebGL, no cursor interaction and no warping. Below the hero the page is space black with subtle stars.
+- **Readability:** a soft scrim in the hero keeps the left text dark and lets the hole show on the right. The other sections sit on plain space black with stars and have no scrims or text shadows.
+- **ASCII portrait (approved version):** a fine grid of about 100 columns, drawn by character density from the cutout cropped to a 4:5 bust view (`public/me-cutout.png`). The ramp is ` .:-=+*#`, and exactly two colours are drawn: the dim tone `--ascii-dim` for the head outline, hair and body, and the bright accent `--ascii-bright` for the lit face. Dark features such as brows, eyes, nose and lips stay as gaps, so the glasses read clearly. Glyphs near the pointer or touch scatter a few pixels and ease back; reduced motion turns that off.
 - **Meteors:** one streak most of the time, sometimes two or three, at random intervals and positions, above the background and behind the content. Clicking does not start a burst.
 - **Carousel:** one large rounded cover per project with the title, summary and stack overlaid on a dark gradient. Thin arrow buttons sit inside the left and right edges at mid-height; dash indicators sit below and grow when active. GitHub and external-link icons carry accessible labels. Left/right arrow keys and touch swipe also work. Inactive slides are hidden from assistive tech and cannot take focus.
 - **More projects grid:** below the carousel, `src/components/portfolio/OtherProjects.tsx` shows one card per entry in `otherProjects` (title, README description, icon-only links). GitHub is on every card; a live-site icon appears only when `hostedUrl` is set. Both icons have accessible labels. A card lifts and glows on hover or keyboard focus.
 - **Contact:** the bottom section (`#contact`) holds round email, GitHub and LinkedIn icon links and the footer line. No contact icons appear anywhere else.
-- **Performance:** the game and portfolio live on separate routes. The portfolio background is a still image; the meteor canvas pauses when the tab is hidden.
-- **Fallbacks:** the black-hole background is a plain CSS image under the scrim. Meteors do not need WebGL.
+- **Performance:** the game and portfolio live on separate routes. The meteor canvas pauses when the tab is hidden.
+- **Fallbacks:** without the video, the hero shows the still image `public/blackhole.png`. Meteors do not need WebGL.
 - **Reduced motion:** the ASCII scatter stops, meteors stop, carousel sliding becomes instant and page animations are removed.
 
 ## Lint notes
@@ -165,4 +139,4 @@ Notes:
 - Facts come only from the brief and the GitHub READMEs; the greeting, section labels and layout words follow the brief.
 - The IEEE College Website uses `https://ieee.sknscoe.ac.in` as its `hostedUrl`; it has no public GitHub repo, so `githubUrl` is `""`.
 - Real 60 FPS on a mid-range laptop was not measured; the test browser renders WebGL in software.
-- The black-hole background is `public/blackhole.png`, shown as a plain still image.
+- The hero black hole uses `public/blackhole.mp4` when present, with `public/blackhole.png` as still fallback.

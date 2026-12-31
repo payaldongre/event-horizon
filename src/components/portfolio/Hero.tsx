@@ -1,6 +1,7 @@
 import { pageCopy } from "@content/page-copy";
 import { profile } from "@content/profile";
 import { PortraitAscii } from "@/components/ascii/PortraitAscii";
+import { BlackHoleBackground } from "@/components/background/BlackHoleBackground";
 import { FileIcon, MailIcon } from "@/components/shared/Icons";
 
 const { hero } = pageCopy;
@@ -9,9 +10,11 @@ const { hero } = pageCopy;
 export function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
+      <BlackHoleBackground />
+
       <div className="hero__inner">
         <div className="hero__portrait">
-          <PortraitAscii label={hero.portraitLabel} />
+          <PortraitAscii src={profile.cutoutUrl} label={hero.portraitLabel} />
         </div>
 
         <div className="hero__copy">
