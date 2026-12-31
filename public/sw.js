@@ -17,7 +17,6 @@ const PUBLIC_FILES = [
   "/blackhole.mp4",
   "/blackhole.png",
   "/me-cutout.png",
-  "/me-cutout-lifted.png",
   "/me.jpg",
   "/resume.pdf",
   "/icon.svg",
