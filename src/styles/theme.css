@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Theme: colours and fonts in one place.
+   - :root holds the game palette and the shared font stacks.
+   - .portfolio holds the dark portfolio palette and its Outfit body font.
+   Fonts are loaded in src/styles/fonts.ts.
+   ========================================================================== */
+:root {
+  /* Game palette */
+  --ink: #1c110d;
+  --ink-2: #34221b;
+  --ink-soft: #5a4036;
+  --cream: #fff3df;
+  --cream-2: #ffe8cc;
+  --paper: #f7ebd9;
+  --paper-2: #efdcc2;
+  --line: #d8c2a5;
+  --rust: #b44a2a;
+  --orange: #ff7a45;
+  --orange-2: #ff9366;
+  --gold: #ffd166;
+  --mint: #6fe7d2;
+
+  /* Fonts (loaded in fonts.ts) */
+  --font-sans: "Space Grotesk Variable", "Space Grotesk", "Trebuchet MS", sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Courier New", monospace;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.portfolio {
+  /* Portfolio palette: background, haze, text, secondary, accent, disk copper */
+  --bg: #020202;
+  --cream: #ede6e0;
+  --muted: #9c918a;
+  --accent: #e8a15c;
+  --accent-soft: #f3bd85;
+  --haze: #2a2322;
+  --copper: #8f5736;
+  --line: rgba(237, 230, 224, 0.14);
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --font-body: var(--font-outfit), "Outfit", "Trebuchet MS", sans-serif;
+
+  /* ASCII portrait: exactly two shades (dim for flat areas, bright for features) */
+  --ascii-dim: rgba(124, 104, 93, 0.92);
+  --ascii-bright: #f4b57d;
+}

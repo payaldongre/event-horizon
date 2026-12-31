@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Environment files
+.env*
+!.env.example
+
+# TypeScript / Next.js generated files
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# OS files
+.DS_Store
+
+# Private reference material: keeps out of git, stays on disk
+reference/
+screenshots/
+
+# Unused portrait cutouts (the hero draws the approved ASCII text)
+public/me-cutout.png
+public/me-cutout-lifted.png
