@@ -47,3 +47,8 @@ Desktop.ini
 # Private reference material and screen captures: stay on disk, out of git
 reference/
 screenshots/
+
+# Tool folders: chat attachments, editor project data, cached content
+.cloud-attachments/
+.freebuff/
+.content/
