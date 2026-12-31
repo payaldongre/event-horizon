@@ -1,9 +1,11 @@
-# Payal Dongre — portfolio
+# Payal Dongre - portfolio
+
+**Live:** https://event-horizon-nu-two.vercel.app
 
 This is a personal portfolio site for Payal Dongre. It has two pages in one Next.js app:
 
-- `/` — **Portfolio page.** A single-page layout with a black-hole hero (muted looping video with a still poster), a two-colour ASCII portrait, the "hi, payal here." greeting, then `/ about me`, `/ experience`, `/ software` (project carousel and a card grid of more projects) and a `/ contact` section. The black hole sits only behind the hero and scrolls away with it. Below it the page is space black with subtle stars. Occasional meteors pass behind the content, and the portrait reacts to the cursor and touch.
-- `/mars` — **Mars rover game.** Drive a low-poly rover across Ares Basin and dock at five bases (About, Selected work, Capabilities, Experience, Contact). Each base opens a panel with that part of the portfolio.
+- `/` - **Portfolio page.** A single-page layout with a black-hole hero (muted looping video with a still poster), a two-colour ASCII portrait, the "hi, payal here." greeting, then `/ about me`, `/ experience`, `/ software` (project carousel and a card grid of more projects) and a `/ contact` section. The black hole sits only behind the hero and scrolls away with it. Below it the page is space black with subtle stars. Occasional meteors pass behind the content, and the portrait reacts to the cursor and touch.
+- `/mars` - **Mars rover game.** Drive a low-poly rover across Ares Basin and dock at five bases (About, Selected work, Capabilities, Experience, Contact). Each base opens a panel with that part of the portfolio.
 
 The top bar on `/` has the name **Payal Dongre** and the links **About**, **Experience**, **Projects** and **Contact** on the left, and the accent **Launch Mars Mission** button (opens `/mars`) on the right. The game has a two-part toggle back to `/`. The old address `/portfolio` redirects to `/`.
 
@@ -112,19 +114,19 @@ portfolio-mars-rover/
 
 | What | Where |
 | --- | --- |
-| Name and intro text | `content/profile.ts` — `profile.name`, `fullName`, `heroIntro`, `intro`, `aboutParagraphs`. Greeting words and section headings: `content/page-copy.ts`. Game intro wording: `content/game.ts`. |
-| Links (email, GitHub, LinkedIn, resume) | `content/profile.ts` — `profile.email`, `profile.resumeUrl`, `socials`. |
+| Name and intro text | `content/profile.ts` - `profile.name`, `fullName`, `heroIntro`, `intro`, `aboutParagraphs`. Greeting words and section headings: `content/page-copy.ts`. Game intro wording: `content/game.ts`. |
+| Links (email, GitHub, LinkedIn, resume) | `content/profile.ts` - `profile.email`, `profile.resumeUrl`, `socials`. |
 | Projects | `content/projects.ts`: `projects` feeds the carousel and the game's PAYLOAD station; `otherProjects` feeds the card grid below the carousel (see below). |
-| Colours | `src/styles/theme.css` — one `:root` block for the game and one `.portfolio` block for the portfolio. |
+| Colours | `src/styles/theme.css` - one `:root` block for the game and one `.portfolio` block for the portfolio. |
 | Fonts | `src/styles/fonts.ts` loads them; `src/styles/theme.css` holds the font stacks. |
 | Photo and ASCII art | About photo: `public/me.jpg` (`profile.photoUrl` in `content/profile.ts`). ASCII portrait: `public/me-cutout.png` (`profile.cutoutUrl`) sampled by `src/components/ascii/PortraitAscii.tsx` into about 100 columns. The two glyph colours are the `--ascii-dim` and `--ascii-bright` tokens in `src/styles/theme.css`. |
 | Contact section | `src/components/portfolio/Contact.tsx` (email, GitHub and LinkedIn icon links from `content/profile.ts`); labels in `content/page-copy.ts`. |
 | Resume | Replace `public/resume.pdf` with the new PDF (keep the file name), or change `profile.resumeUrl` in `content/profile.ts`. |
 | Black hole | `public/blackhole.mp4` plays in the hero (muted, looping, `playsInline`) with `public/blackhole.png` as poster and CSS fallback. `src/components/background/BlackHoleBackground.tsx` renders `div.hole-root` inside the hero. |
-| Meteors | `src/components/background/MeteorField.tsx` — spawn timing, single/pair/trio mix, speed, size and slant. |
-| Game stations | `content/profile.ts` — `bases` (names, positions, colours, panel titles), `skillGroups`, `exploring`, `experience`, `projects`. 3D station models: `src/components/game/Stations.tsx`. |
+| Meteors | `src/components/background/MeteorField.tsx` - spawn timing, single/pair/trio mix, speed, size and slant. |
+| Game stations | `content/profile.ts` - `bases` (names, positions, colours, panel titles), `skillGroups`, `exploring`, `experience`, `projects`. 3D station models: `src/components/game/Stations.tsx`. |
 | Touch controls | `src/components/game/TouchControls.tsx` (joystick, look zone, boost); `src/components/game/RotateGate.tsx` (portrait screen); sizes and positions in `src/styles/game.css`. |
-| Offline cache | `public/sw.js` — the `PUBLIC_FILES` list and the install logic. Change it only if you add or rename a file in `public/`. |
+| Offline cache | `public/sw.js` - the `PUBLIC_FILES` list and the install logic. Change it only if you add or rename a file in `public/`. |
 
 ## Adding or editing projects
 
