@@ -63,7 +63,7 @@ portfolio-mars-rover/
 │  ├─ profile.ts             Name, email, links, bio, skills, experience, stations
 │  ├─ page-copy.ts           Portfolio page wording: headings, nav, about copy, footer
 │  └─ game.ts                Game wording: intro, HUD, panels, labels
-├─ public/                   Files served at the site root: black-hole image and video, portrait cutout, About photo, resume
+├─ public/                   Files served at the site root: black-hole image and video, portrait cutout, About photo, resume, sw.js (offline worker)
 ├─ src/
 │  ├─ app/                   Routes and layouts only: `/`, `/mars`, shared layout
 │  ├─ components/
@@ -127,6 +127,7 @@ Notes:
 - **Contact:** the bottom section (`#contact`) holds round email, GitHub and LinkedIn icon links and the footer line. No contact icons appear anywhere else.
 - **Performance:** the game and portfolio live on separate routes. The meteor canvas pauses when the tab is hidden.
 - **Fallbacks:** without the video, the hero shows the still image `public/blackhole.png`. Meteors do not need WebGL.
+- **Offline:** `public/sw.js` registers on both pages in production builds. It caches `/`, `/mars`, their scripts, styles, fonts, images, the resume and the video. The video also plays offline: byte-range requests are answered from the cached full file. The cache is named after the build's asset list, so a new deployment builds a fresh cache on the next online visit and deletes the old one. `/sw.js` is served with revalidation headers to make that work. Without the worker (dev mode) the site works as before.
 - **Reduced motion:** the ASCII scatter stops, meteors stop, carousel sliding becomes instant and page animations are removed.
 
 ## Lint notes
