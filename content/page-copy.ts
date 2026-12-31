@@ -12,7 +12,7 @@ export interface CopyPart {
 
 export const pageCopy = {
   metadata: {
-    title: "Payal Dongre — AI/ML & backend systems",
+    title: "Payal Dongre",
     description:
       "Payal Dongre is a Computer Science undergraduate building LLM-powered workflows, backend systems and computer vision solutions. Read her about, experience and projects, or play the Mars rover game.",
   },
