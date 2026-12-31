@@ -7,7 +7,7 @@ import "@/styles/game.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Payal Dongre — AI/ML & backend systems",
+    default: "Payal Dongre",
     template: "%s — Payal Dongre",
   },
   description:
