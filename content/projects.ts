@@ -2,10 +2,10 @@
  * Single source of truth for projects.
  *
  * `projects` feeds the featured slides:
- *   - the project carousel on /portfolio
- *   - the PAYLOAD station in the Mars rover game
+ *   - the project carousel on the portfolio page (/)
+ *   - the PAYLOAD station in the Mars rover game (/mars)
  *
- * `otherProjects` feeds the card grid below the carousel on /portfolio only.
+ * `otherProjects` feeds the card grid below the carousel on / only.
  * Add a new object to `otherProjects` and it appears as a new card.
  *
  * `githubUrl` can be an empty string when a project has no public repo.

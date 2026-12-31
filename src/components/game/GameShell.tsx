@@ -34,7 +34,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
       return (
         <div className="scene-fallback" role="alert">
           <p>{gameCopy.shell.sceneError}</p>
-          <a className="btn btn--primary" href="/portfolio">
+          <a className="btn btn--primary" href="/">
             {gameCopy.shell.openPortfolio}
           </a>
         </div>
@@ -110,7 +110,7 @@ export default function GameShell() {
       className={`game-shell${started ? " is-playing" : ""}${activeBase ? " has-panel" : ""}`}
       id="game"
     >
-      <a className="skip-link" href="/portfolio">
+      <a className="skip-link" href="/">
         {gameCopy.shell.skip}
       </a>
 
@@ -146,7 +146,7 @@ export default function GameShell() {
       <noscript>
         <div className="scene-fallback">
           <p>{gameCopy.shell.noscript}</p>
-          <a className="btn btn--primary" href="/portfolio">
+          <a className="btn btn--primary" href="/">
             {gameCopy.shell.openPortfolio}
           </a>
         </div>

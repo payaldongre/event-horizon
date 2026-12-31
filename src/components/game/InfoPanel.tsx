@@ -331,7 +331,7 @@ export function InfoPanel({ base, nextBase, onClose }: InfoPanelProps) {
               </ul>
               <p className="panel-plain-link">
                 {panel.signal.plainPrefix}
-                <a href="/portfolio">{panel.signal.plainLink}</a>
+                <a href="/">{panel.signal.plainLink}</a>
                 {panel.signal.plainSuffix}
               </p>
             </>

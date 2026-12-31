@@ -1,5 +1,5 @@
 /**
- * Text shown on the /portfolio page.
+ * Text shown on the portfolio page (/).
  * Facts about Payal live in content/profile.ts; projects live in content/projects.ts.
  */
 import { profile } from "@content/profile";

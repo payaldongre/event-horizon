@@ -12,14 +12,14 @@ export function ModeToggle({
     <nav className={`mode-toggle mode-toggle--${variant}`} aria-label="View mode">
       <a
         className={`mode-toggle__item${active === "game" ? " is-active" : ""}`}
-        href="/"
+        href="/mars"
         aria-current={active === "game" ? "page" : undefined}
       >
         {gameCopy.viewSwitch.game}
       </a>
       <a
         className={`mode-toggle__item${active === "portfolio" ? " is-active" : ""}`}
-        href="/portfolio"
+        href="/"
         aria-current={active === "portfolio" ? "page" : undefined}
       >
         {gameCopy.viewSwitch.portfolio}

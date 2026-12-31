@@ -1,6 +1,6 @@
 /**
  * Profile facts, links, skills, experience and game station data for Payal.
- * Projects live in `content/projects.ts`. Text shown on the /portfolio page
+ * Projects live in `content/projects.ts`. Text shown on the portfolio page (/)
  * lives in `content/page-copy.ts`; game interface text lives in
  * `content/game.ts`.
  */

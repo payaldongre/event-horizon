@@ -22,6 +22,9 @@ const eslintConfig = defineConfig([
     // Plain <a> tags keep the full page load between the game and the
     // portfolio, as before. Do not switch these to next/link.
     files: [
+      "src/components/game/GameShell.tsx",
+      "src/components/game/InfoPanel.tsx",
+      "src/components/game/Intro.tsx",
       "src/components/portfolio/Contact.tsx",
       "src/components/shared/ModeToggle.tsx",
       "src/components/shared/SiteNav.tsx",

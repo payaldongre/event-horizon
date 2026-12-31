@@ -37,7 +37,7 @@ export function Intro({ onStart }: { onStart: () => void }) {
           <button type="button" className="btn btn--primary btn--lg" onClick={onStart}>
             {intro.start} <ArrowRight />
           </button>
-          <a className="btn btn--ghost btn--lg" href="/portfolio">
+          <a className="btn btn--ghost btn--lg" href="/">
             {intro.openPortfolio}
           </a>
         </div>

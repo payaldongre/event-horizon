@@ -142,7 +142,7 @@ export function SiteNav({ resumeUrl }: { resumeUrl: string }) {
         </div>
 
         <div className="site-nav__actions">
-          <a className="nav-cta" href="/">
+          <a className="nav-cta" href="/mars">
             <RocketIcon />
             {nav.marsLabel}
           </a>
@@ -178,7 +178,7 @@ export function SiteNav({ resumeUrl }: { resumeUrl: string }) {
           <a href={resumeUrl} target="_blank" rel="noopener noreferrer" onClick={close}>
             {nav.resumeLabel}
           </a>
-          <a href="/" onClick={close}>
+          <a href="/mars" onClick={close}>
             {nav.marsLabel}
           </a>
         </nav>

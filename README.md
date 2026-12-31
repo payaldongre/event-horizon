@@ -2,10 +2,12 @@
 
 Two views, one codebase:
 
-- `/` — **Mars rover game.** Drive a low-poly rover across Ares Basin and dock at five bases (About, Selected work, Capabilities, Experience, Contact). Keyboard: WASD or arrows, Space/Shift to boost, Escape to close a panel. Touch: joystick and hold-to-boost.
-- `/portfolio` — **Portfolio page.** A Gazi-style single-page layout over a fixed Gargantua-style black hole: two-colour ASCII portrait, "hi, payal here." greeting, then `/ about me`, `/ experience`, `/ software` (project carousel and a card grid of more projects) and a `/ contact` section. The black hole stays fixed behind the whole page as a still image, occasional meteors pass behind the content, and the portrait reacts to the cursor and touch.
+- `/` — **Portfolio page.** A Gazi-style single-page layout over a fixed Gargantua-style black hole: two-colour ASCII portrait, "hi, payal here." greeting, then `/ about me`, `/ experience`, `/ software` (project carousel and a card grid of more projects) and a `/ contact` section. The black hole stays fixed behind the whole page as a still image, occasional meteors pass behind the content, and the portrait reacts to the cursor and touch.
+- `/mars` — **Mars rover game.** Drive a low-poly rover across Ares Basin and dock at five bases (About, Selected work, Capabilities, Experience, Contact). Keyboard: WASD or arrows, Space/Shift to boost, Escape to close a panel. Touch: joystick and hold-to-boost.
 
-The top bar on `/portfolio` has the name **Payal Dongre** and the links **About**, **Experience**, **Projects** and **Contact** (each scrolls to its section) on the left, and only the accent **Launch Mars Mission** button (opens the game at `/`) on the right. The game has the two-part toggle back to `/portfolio`.
+The top bar on `/` has the name **Payal Dongre** and the links **About**, **Experience**, **Projects** and **Contact** (each scrolls to its section) on the left, and only the accent **Launch Mars Mission** button (opens the game at `/mars`) on the right. The game has the two-part toggle back to `/`.
+
+The old address `/portfolio` redirects to `/`.
 
 ## Requirements
 
@@ -59,11 +61,11 @@ portfolio-mars-rover/
 ├─ content/                  All text, links, fact data, projects and UI wording
 │  ├─ projects.ts            Projects for the carousel, the PAYLOAD station and the card grid
 │  ├─ profile.ts             Name, email, links, bio, skills, experience, stations
-│  ├─ page-copy.ts           /portfolio wording: headings, nav, about copy, footer
+│  ├─ page-copy.ts           Portfolio page wording: headings, nav, about copy, footer
 │  └─ game.ts                Game wording: intro, HUD, panels, labels
 ├─ public/                   Files served at the site root: black-hole image, About photo, resume
 ├─ src/
-│  ├─ app/                   Routes and layouts only: `/`, `/portfolio`, shared layout
+│  ├─ app/                   Routes and layouts only: `/`, `/mars`, shared layout
 │  ├─ components/
 │  │  ├─ portfolio/          One file per section (Hero, About, Experience, Projects, Contact) plus carousel, other-projects grid and covers
 │  │  ├─ background/         Black-hole image background and meteor canvas
@@ -128,8 +130,8 @@ Open `content/projects.ts`, add one object to the `projects` array, and save:
 
 That is the only code change needed. Each slide shows one large rounded cover with the title, summary and stack over a dark gradient; the links are icon buttons (GitHub, and an external-link icon only when `hostedUrl` is set) with accessible labels. The new object automatically appears:
 
-1. as a new slide in the `/portfolio` project carousel (arrows, dots, keyboard and swipe); and
-2. as a new card in the **PAYLOAD** station inside the Mars rover game.
+1. as a new slide in the portfolio project carousel at `/` (arrows, dots, keyboard and swipe); and
+2. as a new card in the **PAYLOAD** station inside the Mars rover game at `/mars`.
 
 Notes:
 
@@ -155,7 +157,7 @@ Notes:
 
 ## Lint notes
 
-`eslint.config.mjs` turns off three React hook rules for the game files (`src/components/game`, `src/lib/game`): the game loop reads refs during render, changes objects inside `useFrame`, and sets state when fonts resolve. It also turns off `@next/next/no-html-link-for-pages` for three files so the links between the game and the portfolio stay plain `<a>` tags with a full page load.
+`eslint.config.mjs` turns off three React hook rules for the game files (`src/components/game`, `src/lib/game`): the game loop reads refs during render, changes objects inside `useFrame`, and sets state when fonts resolve. It also turns off `@next/next/no-html-link-for-pages` for the nav, the view toggle and three game files so the links between the game and the portfolio stay plain `<a>` tags with a full page load.
 
 ## Notes on the brief
 
